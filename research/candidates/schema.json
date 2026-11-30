@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research candidate",
+  "description": "One proposed data source, as produced by the research-sources skill. Not implemented by this schema's writer -- see research-sources/SKILL.md step 6 and the add-data-source skill for what happens after a candidate is approved.",
+  "type": "object",
+  "required": [
+    "slug", "name", "url", "measures", "coverage", "granularity",
+    "update_frequency", "history", "cost", "login_required", "license",
+    "evaluated_at", "correlation", "verdict", "recommendation", "sources"
+  ],
+  "properties": {
+    "slug": { "type": "string", "description": "matches the candidate and memo file name" },
+    "name": { "type": "string" },
+    "url": { "type": "string", "description": "primary landing/download page" },
+    "measures": { "type": "string", "description": "what the series/dataset actually measures" },
+    "coverage": { "type": "string", "description": "geographic scope in plain language, e.g. 'national, all US counties'" },
+    "granularity": {
+      "type": "array",
+      "items": { "enum": ["national", "state", "metro/MSA", "county", "zip/ZCTA", "tract", "address"] },
+      "description": "every level the dataset is published at, not just the one this project would use"
+    },
+    "update_frequency": { "type": "string" },
+    "history": { "type": "string", "description": "how far back data goes" },
+    "cost": { "type": "string" },
+    "login_required": { "type": ["boolean", "null"], "description": "null if genuinely unresolved -- say so in unverified, don't guess" },
+    "license": { "type": "string" },
+    "evaluated_at": { "type": "string", "format": "date" },
+    "correlation": {
+      "type": ["object", "null"],
+      "description": "output of app/research/evaluate_series.py (correlation/lead-lag vs FHFA HPI and Zillow ZORI), once that script exists; null until then"
+    },
+    "verdict": { "enum": ["recommend", "conditionally_recommend", "do_not_recommend"] },
+    "recommendation": { "type": "string", "description": "one-paragraph recommendation, the substance for the memo" },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "URLs actually retrieved (web search results) that back the fields above"
+    },
+    "unverified": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "fields stated from general knowledge/recall rather than something retrieved this run -- must be re-checked before an adapter is built on them"
+    },
+    "notes": { "type": "string" }
+  }
+}

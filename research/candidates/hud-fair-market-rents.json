@@ -1,0 +1,27 @@
+{
+  "slug": "hud-fair-market-rents",
+  "name": "HUD Fair Market Rents (FMR)",
+  "url": "https://www.huduser.gov/portal/datasets/fmr.html",
+  "measures": "HUD's estimated gross rent (contract rent + utilities) at the 40th (or 50th in some areas) percentile, by bedroom count, used to set Section 8 payment standards. Derived from ACS gross-rent data plus HUD adjustments, not a primary survey of its own.",
+  "coverage": "every US county and HUD-defined FMR area (metro and non-metro), all 50 states -- a search result describes county queries as a 2-digit state + 3-digit county (+ a trailing 99999) code scheme",
+  "granularity": ["metro/MSA", "county"],
+  "update_frequency": "annual (new fiscal-year file each October)",
+  "history": "not confirmed this run -- per-fiscal-year files are known to exist for many past years on huduser.gov, but I did not verify how far back the archive goes",
+  "cost": "free -- no indication of any paid tier for the official data itself (third-party Apify scrapers charging per result are just wrapping the free HUD data, not a cost of the source itself)",
+  "login_required": null,
+  "license": "US government statistical data; no commercial-use restriction found in anything retrieved",
+  "evaluated_at": "2026-11-30",
+  "correlation": null,
+  "verdict": "conditionally_recommend",
+  "recommendation": "Checked for redundancy against what's already ingested: backend/app/sources/census_acs.py currently pulls tenure/renter-share (ACS table B25003) but not gross or median rent (B25064/B25058/B25077), so FMR would NOT just be a repackaged copy of an existing metric -- it's a genuinely new rent benchmark at county granularity nationwide, which is exactly the gap for generalizing investment-yield/cap-rate assumptions to US metros that RentCast's 31-request/month budget doesn't reach. The blocker is access: HUD's current documented path is an API requiring free account registration at huduser.gov/hudapi/register, which is the kind of login wall this project's research-sources skill says to avoid. I could not confirm whether the per-fiscal-year bulk Excel/CSV files on the FMR page are still downloadable without that registration -- WebFetch to huduser.gov was blocked by this session's network allowlist, so this is unresolved rather than ruled out. Recommend only if a genuinely no-login bulk-file path is confirmed before an adapter is built; if the registered API is the only route, downgrade this to do_not_recommend on the login-wall rule alone, even though the data itself looks useful.",
+  "sources": [
+    "https://www.huduser.gov/PORTAL/datasets/fmr.html",
+    "https://search.r-project.org/CRAN/packages/hudr/hudr.pdf (confirms county-level FMR coding scheme, via search)"
+  ],
+  "unverified": [
+    "whether a no-login bulk file download exists on the FMR page (this is the deciding fact for the verdict and is NOT confirmed)",
+    "how many years of fiscal-year files are actually published",
+    "Small Area FMR (sub-county) coverage extent"
+  ],
+  "notes": "This is the candidate most likely to flip verdict on a single page read once fhfa.gov/huduser.gov are reachable -- flagging prominently rather than guessing."
+}

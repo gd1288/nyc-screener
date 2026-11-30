@@ -1,0 +1,26 @@
+{
+  "slug": "census-building-permits-survey",
+  "name": "Census Bureau Building Permits Survey (BPS)",
+  "url": "https://www.census.gov/construction/bps/",
+  "measures": "Count and dollar valuation of new residential building permits issued (single-family and multifamily units), collected monthly from permit-issuing jurisdictions.",
+  "coverage": "a search result says nearly 20,000 US permit-issuing jurisdictions, rolled up to national/state/CBSA/county/place",
+  "granularity": ["national", "state", "metro/MSA", "county"],
+  "update_frequency": "monthly at the county level (not revised after initial release, per Census's own FAQ language in a search snippet) and annual (finalized the first working day in May)",
+  "history": "not confirmed this run",
+  "cost": "free",
+  "login_required": false,
+  "license": "US government statistical data, public domain",
+  "evaluated_at": "2026-11-30",
+  "correlation": null,
+  "verdict": "do_not_recommend",
+  "recommendation": "Don't recommend, plainly: no documented, stable programmatic API for county-level BPS turned up in this pass -- access appears to be flat-file downloads and third-party query tools (HUD's SOCDS, a Texas A&M mirror), not a clean REST/CSV endpoint comparable to this project's existing Socrata-based adapters (app/sources/socrata.py). Census also changed how it imputes non-reporting jurisdictions starting with the January 2025 data release, which would complicate using this in a multi-year backtest without care. It would also substantially overlap in purpose with the existing app/sources/development.py sources (housing_database, rezonings), which already cover NYC-specific supply/pipeline signals -- the marginal value here is specifically 'this generalizes nationally where development.py doesn't', which isn't enough to outweigh the access-method uncertainty right now. Worth revisiting only if a concrete official programmatic path is found, or a future gap specifically needs national new-construction-supply data.",
+  "sources": [
+    "https://www.census.gov/construction/bps/methodology.html",
+    "https://www.census.gov/library/stories/2023/05/building-permit-tool.html"
+  ],
+  "unverified": [
+    "existence of any official Census API (as opposed to flat files) for BPS at county level",
+    "full history start year"
+  ],
+  "notes": "Lowest-confidence candidate of the five; included to be plain about a negative result rather than silently dropping it."
+}

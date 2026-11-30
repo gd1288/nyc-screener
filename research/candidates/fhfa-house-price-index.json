@@ -1,0 +1,29 @@
+{
+  "slug": "fhfa-house-price-index",
+  "name": "FHFA House Price Index (HPI) -- Annual Local HPIs (county / ZIP5 / tract)",
+  "url": "https://www.fhfa.gov/data/hpi/datasets?tab=additional-data",
+  "measures": "Repeat-transactions home-price appreciation index built from FHFA's full all-transactions dataset (not just conforming-mortgage purchases), released annually at small-area geographies specifically so sub-metro variance is visible. FHFA itself labels this annual local-area edition 'experimental'/'developmental', distinct from the flagship quarterly national/state/MSA HPI.",
+  "coverage": "national; FHFA's own FAQ gives observation counts of 2,787 county indexes, 18,956 ZIP5 indexes, and 63,779 census-tract indexes",
+  "granularity": ["national", "state", "metro/MSA", "county", "zip/ZCTA", "tract"],
+  "update_frequency": "annual for the county/ZIP5/tract ('local HPI') files; quarterly (also monthly for the purchase-only series) for the national/state/MSA files",
+  "history": "not confirmed this run -- FHFA's flagship HPI is known to go back to the mid-1970s, but I did not verify the start year of the annual local (tract/ZIP/county) series specifically",
+  "cost": "free static file download, no API key seen in anything retrieved",
+  "login_required": false,
+  "license": "FHFA is a US federal agency; data from a search result on FHFA's own datasets page says it is free and publicly accessible, with attribution required under FHFA's API Terms of Service. Separately, FHFA holds trademarks on the names 'FHFA House Price Index®' and 'FHFA HPI®' -- cite it as a source, don't use those marks as a branded feature name.",
+  "evaluated_at": "2026-11-30",
+  "correlation": null,
+  "verdict": "recommend",
+  "recommendation": "This is the one candidate worth building toward now. backend/app/scoring/backtest.py currently validates the Growth Score against Zillow ZHVI history by NTA (via zillow_research.py's sale-weighted zip-to-NTA mapping) -- that only works where Zillow has a ZHVI series, which is reliable in NYC and other dense metros but thins out fast in smaller markets. The annual FHFA local HPI (tract/ZIP5/county) is the one truly national appreciation series with real sub-metro geographic variance -- exactly what CLAUDE.md's 'generalizing to any US neighborhood' goal needs for the backtest to mean anything outside NYC. Pull the tract-level file (hpi_at_bdl_tract per an older FHFA FAQ's file-path convention, though the current download page should be used rather than guessing that path still resolves) rather than the MSA file: MSA-level would give every NYC neighborhood the same value and contribute zero cross-sectional variance to the existing NTA-level backtest. Treat it as a second, nationally-generalizable growth-validation series alongside Zillow ZHVI, not a replacement -- it's annual and FHFA calls it experimental, so it shouldn't be the sole ground truth. The 'every neighborhood could use the MSA number' framing was an earlier, wrong read of this candidate; the tract file is the one to actually propose.",
+  "sources": [
+    "https://www.fhfa.gov/data/hpi/datasets",
+    "https://www.fhfa.gov/faqs/hpi",
+    "https://www.fhfa.gov/data/hpi/datasets?tab=additional-data"
+  ],
+  "unverified": [
+    "exact current download URL/filename for the tract-level annual file (an older FAQ names hpi_at_bdl_tract.csv under /hpi/download/annually/, but a newer FAQ points to the datasets page instead -- confirm the live path before writing an adapter)",
+    "how far back the annual local (tract/ZIP/county) series' history goes, as opposed to the flagship quarterly series",
+    "release lag / exact month the next annual vintage drops",
+    "fhfa.gov could not be reached directly from this session (network allowlist blocked WebFetch) -- everything here is from search-result snippets, not a page I read myself"
+  ],
+  "notes": "app/research/evaluate_series.py does not exist yet, so no quantitative correlation/lead-lag number is attached. Ground truth for the existing backtest today is Zillow ZHVI, not FHFA -- verified by reading backend/app/scoring/backtest.py directly, not from search."
+}
