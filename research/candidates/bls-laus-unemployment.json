@@ -1,0 +1,27 @@
+{
+  "slug": "bls-laus-unemployment",
+  "name": "BLS Local Area Unemployment Statistics (LAUS)",
+  "url": "https://www.bls.gov/lau/",
+  "measures": "Monthly unemployment rate and labor force size, by county and metropolitan area.",
+  "coverage": "a search result states BLS LAUS covers all ~3,141 US county-equivalents and 387 metropolitan statistical areas",
+  "granularity": ["metro/MSA", "county"],
+  "update_frequency": "monthly; a search result says substate data publishes roughly 4-5 weeks after the reference month",
+  "history": "not confirmed this run",
+  "cost": "free; a third-party (Apify scraper listing, not BLS documentation itself) claims no registration/key is required to use the BLS public API for this data",
+  "login_required": false,
+  "license": "US government statistical data, public domain by convention; no commercial-use restriction found",
+  "evaluated_at": "2026-11-30",
+  "correlation": null,
+  "verdict": "conditionally_recommend",
+  "recommendation": "A genuinely national economic-health signal that the project's current NYC-specific sources (nypd_felonies, liquor_licenses, housing_database) can't provide once generalized past NYC -- reasonable fit for a 'local economy' pillar in the Growth Score. Caveat: the actual BLS API v2 daily request limits with vs. without a free registered key were not confirmed from anything retrieved (only a third-party scraper's claim of 'no key needed'), and unemployment is a lagging/coincident indicator rather than a strong leading one for price appreciation, so I'd rank this below FHFA HPI and treat it as a secondary signal, not rush it in on its own.",
+  "sources": [
+    "https://www.bls.gov/lau/laugeo.htm",
+    "https://apify.com/parseforge/bls-unemployment-scraper (third-party claim re: no-key access, not BLS's own docs)"
+  ],
+  "unverified": [
+    "BLS public API v2's actual daily query limits with/without a free key, and series-per-request batch limit",
+    "exact history start year per geography",
+    "whether the 'no key needed' claim (from a scraper vendor, not BLS) actually holds for the current API version"
+  ],
+  "notes": "Did not call api.bls.gov this run -- deliberately stayed within the search-only budget per the hard caps."
+}
