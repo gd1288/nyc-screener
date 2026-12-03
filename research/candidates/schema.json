@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Data source research candidate",
+  "description": "One evaluated candidate from the research-sources skill/research-analyst run. Written to research/candidates/<slug>.json.",
+  "type": "object",
+  "required": [
+    "slug", "name", "url", "date_evaluated", "gap", "what_it_measures", "coverage",
+    "granularity", "update_frequency", "history", "cost", "license", "access",
+    "correlation", "fits_existing_architecture", "recommendation", "verdict"
+  ],
+  "properties": {
+    "slug": {"type": "string", "description": "Matches the JSON/memo filename stem."},
+    "name": {"type": "string"},
+    "url": {"type": "string", "description": "Canonical source/download/API page."},
+    "date_evaluated": {"type": "string", "format": "date"},
+    "gap": {"type": "string", "description": "Which stated gap or hardcoded assumption this addresses."},
+    "what_it_measures": {"type": "string"},
+    "coverage": {"type": "string", "description": "Geographic scope, e.g. 'national', 'NYC only', '75 largest MSAs'."},
+    "granularity": {"type": "string", "description": "e.g. 'census tract', 'ZCTA', 'county', 'CBSA/metro', 'national'."},
+    "update_frequency": {"type": "string"},
+    "history": {"type": "string", "description": "How far back usable history goes."},
+    "cost": {"type": "string", "description": "Confirmed free/not-a-trial, plus any rate limit."},
+    "license": {"type": "string", "description": "ToS summary: login wall? commercial/product-use restriction?"},
+    "access": {"type": "string", "description": "Documented API, bulk CSV download, or scrape-only (red flag)."},
+    "correlation": {
+      "type": ["object", "null"],
+      "description": "Quantitative evaluation vs. FHFA tract HPI growth / Zillow ZORI, if app/research/evaluate_series.py existed to run it. Null means not computed (tooling not built yet) and the verdict is qualitative only."
+    },
+    "fits_existing_architecture": {
+      "type": "string",
+      "description": "Whether this slots into the existing neighborhood-metric (per-NTA) model, or needs a new mechanism (e.g. a singleton macro assumption, not tied to an NTA)."
+    },
+    "recommendation": {"type": "string", "description": "One-paragraph recommend/don't-recommend with the reasoning."},
+    "verdict": {"enum": ["recommend", "weak_recommend", "do_not_recommend"]}
+  }
+}

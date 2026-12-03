@@ -1,0 +1,19 @@
+{
+  "slug": "fred-mortgage30us",
+  "name": "FRED series MORTGAGE30US — 30-Year Fixed Rate Mortgage Average in the United States",
+  "url": "https://fred.stlouisfed.org/series/MORTGAGE30US (API: https://api.stlouisfed.org/fred/series/observations)",
+  "date_evaluated": "2026-12-03",
+  "gap": "`Assumptions.interest_rate` in `backend/app/scoring/investment.py` is a hardcoded constant (0.065) used for every property's mortgage/cash-flow projection, with no link to the actual current rate environment.",
+  "what_it_measures": "Weekly national average 30-year fixed mortgage rate (Freddie Mac Primary Mortgage Market Survey, redistributed by the St. Louis Fed).",
+  "coverage": "national",
+  "granularity": "national (single series, no geographic breakdown)",
+  "update_frequency": "weekly",
+  "history": "Back to April 1971 (FRED's standard start date for this series; not independently re-verified this run since fred.stlouisfed.org is not reachable from this research session's network — see note below).",
+  "cost": "Free; FRED API requires a free registered API key (instant signup), rate limit ~120 requests/minute, far above what a once-a-day refresh would use.",
+  "license": "NOT VERIFIED — pending a license check. This series is a Freddie Mac PMMS product mirrored by FRED, not a plain government statistic; third-party series on FRED can carry their own copyright/reprint terms that differ from FRED's generic terms of use. This research session could not reach fred.stlouisfed.org to read either page directly (network-blocked, see access note), so the earlier draft's claim of 'no commercial-use block found' overstated what was actually checked. Re-verify FRED's terms of use AND the Freddie Mac PMMS reprint/redistribution terms specifically before relying on this in the product.",
+  "access": "Documented REST API (`/fred/series/observations`, JSON), well-trodden (multiple client libraries e.g. `fredr`).",
+  "correlation": null,
+  "fits_existing_architecture": "Does NOT fit the existing `neighborhood` Source kind — this is a single national scalar, not a per-NTA metric, so it can't be written via `write_metrics`/`NeighborhoodMetric` like every other adapter in `app/sources/`. It would need a new mechanism (e.g. a small macro-assumptions table/settings value refreshed on a schedule) that `Assumptions.interest_rate` reads from instead of its current hardcoded default. That's a real design decision for whoever implements this, not just a new adapter.",
+  "recommendation": "Weak recommend, pending a license check. It's free, well-documented, and closes a real gap — \"today's actual mortgage rate\" is a better default than a hardcoded 6.5% that will silently drift stale as rates move. But two things hold this back from a full recommend: (1) it's architecturally the odd one out — nothing else in `app/sources/` writes a non-neighborhood singleton value, so implementing this needs a decision about where global/macro assumptions like this live, not just a new adapter file; and (2) the license is NOT independently verified — this research session's network could not reach `fred.stlouisfed.org` (blocked by this sandbox's network allowlist), so the terms-of-use and Freddie-Mac-reprint-terms claims rest on search-result summaries only. Re-verify the actual redistribution terms (FRED's own, and Freddie Mac PMMS's specifically, since this is a third-party series FRED mirrors) before implementing — don't treat this memo's earlier license read as a completed check.",
+  "verdict": "weak_recommend"
+}
