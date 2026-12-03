@@ -1,0 +1,20 @@
+{
+  "slug": "census-hvs-rental-vacancy",
+  "name": "Census Bureau Housing Vacancy Survey (HVS) — rental vacancy rate",
+  "url": "https://www.census.gov/housing/hvs/data/rates.html",
+  "date_evaluated": "2026-12-03",
+  "gap": "`Assumptions.vacancy_pct` in `backend/app/scoring/investment.py` is a hardcoded constant (0.05) for every property, regardless of actual local rental-market vacancy.",
+  "what_it_measures": "Rental and homeowner vacancy rates and homeownership rate, from the Census Bureau's Housing Vacancy Survey (a CPS supplement).",
+  "coverage": "national, regions, states, and the 75 largest Metropolitan Statistical Areas only — no city- or neighborhood-level breakdown, and NYC's MSA would be the sole number standing in for every NYC neighborhood.",
+  "granularity": "CBSA/metro at finest (75 largest MSAs); otherwise state/region/national.",
+  "update_frequency": "quarterly (national/state/MSA) with an annual release too.",
+  "history": "Metro-level tables go back to 2005 for some series, with a 2015 MSA-definition break noted by Census itself, meaning pre/post-2015 metro comparisons need care.",
+  "cost": "Free, no login.",
+  "license": "Public US government statistical data, no commercial-use restriction found.",
+  "access": "No documented bulk CSV or REST API surfaced in this search — the quarterly/annual releases are published as HTML pages and PDF press releases (e.g. Q226press.pdf), not a clean machine-readable download. Would likely mean parsing HTML tables or PDFs on every refresh, which is a materially worse integration than every other candidate here and than most existing adapters in `app/sources/`.",
+  "access_note": "A data.census.gov API exists for ACS-based vacancy status questions, but that is a different, coarser product than the HVS press-release rate itself; this wasn't fully disambiguated this run.",
+  "correlation": null,
+  "fits_existing_architecture": "Same singleton-scalar problem as the two FRED candidates (one MSA-level number, not per-NTA) — and even that MSA number would need HTML/PDF scraping-style parsing rather than a documented feed.",
+  "recommendation": "Do not recommend, at least not as a priority. The geography is too coarse to usefully differentiate NYC neighborhoods (one number for the whole metro stands in for every NTA), and — unlike the other three candidates — no clean documented bulk-download or API surfaced; relying on it would mean parsing Census press-release HTML/PDF tables, which is fragile and out of step with this project's stated preference for documented APIs/bulk downloads over scraping. If a real per-neighborhood vacancy signal is wanted later, a better next search would specifically target NYC's own Housing and Vacancy Survey (NYCHVS, run by NYC HPD) or an ACS-based vacancy-status tract table, neither of which this run had budget left to chase down.",
+  "verdict": "do_not_recommend"
+}

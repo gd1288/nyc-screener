@@ -1,0 +1,19 @@
+{
+  "slug": "fred-cpi-rent-primary-residence",
+  "name": "BLS CPI-U: Rent of Primary Residence, US City Average (FRED series CUSR0000SEHA)",
+  "url": "https://fred.stlouisfed.org/series/CUSR0000SEHA",
+  "date_evaluated": "2026-12-03",
+  "gap": "`Assumptions.rent_growth` in `backend/app/scoring/investment.py` is a hardcoded constant (0.03) used for every property's rent projection, regardless of current rent inflation.",
+  "what_it_measures": "Monthly, seasonally-adjusted CPI component tracking rent inflation for primary residences, national average.",
+  "coverage": "national",
+  "granularity": "national only (a not-seasonally-adjusted variant and some CBSA-level rent series were mentioned in search results, e.g. a New York-Newark-Jersey City CBSA series, but the headline series used for a single national assumption is national-only).",
+  "update_frequency": "monthly",
+  "history": "Long-running BLS series (decades); exact start date not independently re-verified this run.",
+  "cost": "Free; same FRED API key mechanism as MORTGAGE30US.",
+  "license": "FRED pages for this series carry a note that \"data in this graph are copyrighted\" and that it is a BLS product requiring attribution in citations. Not a login wall, but the copyright notice specifically (vs. a plain public-domain statement) means the exact redistribution terms should be read carefully before shipping a number derived from it in the product UI.",
+  "access": "Documented REST API, same as MORTGAGE30US.",
+  "correlation": null,
+  "fits_existing_architecture": "Same issue as MORTGAGE30US: a single national scalar, not a per-NTA metric — doesn't fit `write_metrics`/`NeighborhoodMetric` without a new macro-assumption mechanism.",
+  "recommendation": "Weak recommend / likely redundant. It would replace a flat 3% rent-growth assumption with a live national figure, which is a genuine improvement in principle. But the project already computes a per-neighborhood rent growth signal from Zillow ZORI (`zori_cagr_3y` in `zillow_research.py`) that is strictly more useful — it's neighborhood-specific rather than a single national number, and it's already in the database. Adding this national BLS series on top would mostly duplicate information the screener already has in a coarser form, for the cost of a second macro-assumption plumbing decision (see fred-mortgage30us). Only worth doing if the team wants a sanity-check/fallback series for neighborhoods where ZORI has no coverage, rather than as a primary replacement.",
+  "verdict": "weak_recommend"
+}
