@@ -1,0 +1,34 @@
+{
+  "slug": "bls-laus-unemployment",
+  "name": "BLS Local Area Unemployment Statistics (LAUS), county unemployment rate",
+  "url": "https://www.bls.gov/lau/",
+  "measures": "Monthly and annual-average unemployment rate by county, from the Bureau of Labor Statistics' Local Area Unemployment Statistics program.",
+  "coverage": "national",
+  "granularity": "county",
+  "update_frequency": "monthly (annual-average series also published)",
+  "history": {
+    "earliest": "1990 (county series generally; varies by area)",
+    "latest": "current month, with a reporting lag of a few months",
+    "note": "Long, continuous, well-established series."
+  },
+  "license": {
+    "status": "clear",
+    "detail": "US federal statistical data, public domain, no login wall to use the API; a free registration key (email + org name, arrives by email) only raises the daily query cap -- unregistered calls work too.",
+    "login_required_for_key": false
+  },
+  "cost": {
+    "free": true,
+    "rate_limit": "Unregistered: 25 queries/day, 25 series/query, 10 years/query. Registered (free key): 500 queries/day, 50 series/query, 20 years/query. 50 requests per 10 seconds either way. Key must be renewed annually.",
+    "requires_key": false
+  },
+  "correlation": {
+    "computed": false,
+    "reason_not_computed": "app/research/evaluate_series.py does not exist yet, so no lead/lag computation against FHFA HPI / Zillow ZORI was run this pass.",
+    "results": null
+  },
+  "existing_overlap": "No unemployment or broader labor-market signal exists anywhere in the codebase today. income_cagr_10y (from census_acs.py) is the closest existing metric, but it's income growth, not employment.",
+  "implementation_note": "County is the finest granularity LAUS publishes for unemployment. NYC has only 5 counties (one per borough), so as a NeighborhoodMetric today this would take exactly 5 distinct values and barely discriminate between neighborhoods within the same borough -- it would percentile-rank as near-identical for e.g. every Brooklyn NTA. CLAUDE.md's scoring invariants call for percentiles within a comparison set; with only 5 distinct values the pillar would add little signal until the project's planned CBSA/area-model migration lets it compare across multiple counties/metros at once, where county-level unemployment differentiates far more.",
+  "recommendation": "recommend_with_caveat",
+  "recommendation_summary": "Genuinely free, well-documented, nationally generalizable, and fills a real gap (no labor-market signal exists), but its value is capped today by NYC's 5-county geography -- it's a better fit for after the CBSA migration than for an immediate NYC-only win. Worth keeping on the shortlist rather than implementing first.",
+  "evaluated_at": "2026-12-07"
+}

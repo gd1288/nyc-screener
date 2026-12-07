@@ -1,0 +1,34 @@
+{
+  "slug": "census-acs-vacancy",
+  "name": "Census ACS 5-year: Vacancy Status (B25002 occupancy, B25004 vacancy detail)",
+  "url": "https://api.census.gov/data/2023/acs/acs5/groups/B25004.html",
+  "measures": "Vacant housing units by reason (for rent, for sale, seasonal, other), from which a for-rent vacancy proxy (B25004 'for rent' / total rental stock) can be derived at tract level.",
+  "coverage": "national",
+  "granularity": "tract",
+  "update_frequency": "annual (5-year rolling estimates, same cadence as the already-ingested census_acs source)",
+  "history": {
+    "earliest": "2009 (first 5-year ACS release)",
+    "latest": "current release year",
+    "note": "5-year estimates should not be aggregated across overlapping years per Census guidance; use point-in-time snapshots the same way census_acs.py already does for its 10-years-apart comparison."
+  },
+  "license": {
+    "status": "clear",
+    "detail": "Same Census Bureau API and CENSUS_API_KEY already used by app/sources/census_acs.py; no new license question, no login wall beyond the existing free key registration.",
+    "login_required_for_key": false
+  },
+  "cost": {
+    "free": true,
+    "rate_limit": "Same as existing census_api_key usage; no additional cost.",
+    "requires_key": true
+  },
+  "correlation": {
+    "computed": false,
+    "reason_not_computed": "app/research/evaluate_series.py does not exist yet (Phase 4 not built), so no quantitative lead/lag against FHFA HPI / Zillow ZORI could be run this pass.",
+    "results": null
+  },
+  "existing_overlap": "app/sources/census_acs.py already pulls B25003 (tenure: owner/renter split) but nothing from B25002/B25004. No vacancy metric exists anywhere in the codebase today -- scoring/neighborhood.py has no vacancy MetricDef.",
+  "implementation_note": "Fits the existing adapter exactly: add B25002_001E/B25002_003E (occupancy) and B25004_002E (vacant, for rent) to CensusAcs.VARS, compute vacancy_for_rent_pct = B25004_002E / (B25003_003E + B25004_002E) per tract, aggregate to NTA the same way the file already aggregates its other variables. No new Source class, no new kind. IMPORTANT: this is a derived proxy, not the Census Bureau's officially published rental vacancy rate (that comes from the quarterly Housing Vacancy Survey at the national/state level, not from ACS tract tables) -- the memo and any UI label must say 'vacancy proxy (ACS)', not 'vacancy rate', to avoid overstating precision.",
+  "recommendation": "recommend",
+  "recommendation_summary": "Cheapest, lowest-risk candidate this run: extends an adapter and license the project already has, fills a real gap (no vacancy signal exists today), and is tract-level so it survives the coverage-set percentile invariant. Caveat: it's a derived proxy, not an official rate, and that distinction must be preserved in labeling.",
+  "evaluated_at": "2026-12-07"
+}

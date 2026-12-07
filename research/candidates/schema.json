@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Data source research candidate",
+  "description": "One evaluated candidate from the research-sources procedure. One file per candidate at research/candidates/<slug>.json.",
+  "type": "object",
+  "required": [
+    "slug", "name", "url", "coverage", "granularity", "update_frequency",
+    "history", "license", "cost", "recommendation", "evaluated_at"
+  ],
+  "properties": {
+    "slug": {"type": "string", "description": "Matches the filename stem and the memo filename's suffix."},
+    "name": {"type": "string"},
+    "url": {"type": "string", "format": "uri", "description": "Primary documentation or download URL."},
+    "measures": {"type": "string", "description": "What the series/table actually measures, one sentence."},
+    "coverage": {
+      "type": "string",
+      "enum": ["national", "nyc-only", "regional"],
+      "description": "National is preferred per the project's US-wide goal; nyc-only is acceptable only for a clearly NYC-specific signal."
+    },
+    "granularity": {
+      "type": "string",
+      "enum": ["tract", "zcta", "county", "msa_cbsa", "state", "national", "nta"]
+    },
+    "update_frequency": {"type": "string"},
+    "history": {
+      "type": "object",
+      "properties": {
+        "earliest": {"type": "string"},
+        "latest": {"type": "string"},
+        "note": {"type": "string"}
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["clear", "clear_with_attribution", "unverified", "restricted", "blocked"]
+        },
+        "detail": {"type": "string"},
+        "login_required_for_key": {"type": "boolean"}
+      }
+    },
+    "cost": {
+      "type": "object",
+      "properties": {
+        "free": {"type": "boolean"},
+        "rate_limit": {"type": "string"},
+        "requires_key": {"type": "boolean"}
+      }
+    },
+    "correlation": {
+      "type": ["object", "null"],
+      "description": "Quantitative lead/lag vs. FHFA HPI / Zillow ZORI from app/research/evaluate_series.py. Null with a reason when that script doesn't exist yet or data couldn't be fetched in this environment.",
+      "properties": {
+        "computed": {"type": "boolean"},
+        "reason_not_computed": {"type": "string"},
+        "results": {"type": ["object", "null"]}
+      }
+    },
+    "existing_overlap": {
+      "type": "string",
+      "description": "What's already in app/sources/ or scoring/ that this would duplicate, extend, or complement."
+    },
+    "implementation_note": {
+      "type": "string",
+      "description": "Architectural fit concerns for add-data-source, e.g. doesn't fit the per-neighborhood kind=neighborhood shape."
+    },
+    "recommendation": {
+      "type": "string",
+      "enum": ["recommend", "recommend_with_caveat", "hold_pending_verification", "dont_recommend"]
+    },
+    "recommendation_summary": {"type": "string"},
+    "evaluated_at": {"type": "string", "format": "date"}
+  }
+}
