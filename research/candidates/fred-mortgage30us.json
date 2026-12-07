@@ -1,0 +1,34 @@
+{
+  "slug": "fred-mortgage30us",
+  "name": "FRED MORTGAGE30US -- 30-Year Fixed Rate Mortgage Average in the United States",
+  "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+  "measures": "Weekly average 30-year fixed mortgage rate (Freddie Mac Primary Mortgage Market Survey, redistributed by the St. Louis Fed's FRED).",
+  "coverage": "national",
+  "granularity": "national",
+  "update_frequency": "weekly",
+  "history": {
+    "earliest": "1971",
+    "latest": "current week",
+    "note": "Freddie Mac changed the PMMS methodology on 2022-11-17 (survey of applications submitted to Freddie Mac from lenders, rather than the prior lender-survey method) -- pre- and post-2022 values are not directly comparable, which matters for any backtest spanning that date."
+  },
+  "license": {
+    "status": "unverified",
+    "detail": "FRED's own terms-of-use summary found this run states permitted use as 'non-commercial, educational, and personal use,' with attribution required and data mining/scraping outside the API barred. That wording conflicts with this project's stated goal of generalizing into a broader product. This session could not reach fred.stlouisfed.org to read the full current terms text directly (network policy blocks the host), so this is reported as what a search summary surfaced, not a confirmed reading of the primary document. Freddie Mac's own PMMS archive (the original source FRED redistributes) was also checked; no clear PMMS-specific data license was found, only general Freddie Mac Terms and Conditions. Resolve this by having someone outside this sandbox read https://fred.stlouisfed.org/legal/ and https://www.freddiemac.com/terms directly before use.",
+    "login_required_for_key": true
+  },
+  "cost": {
+    "free": true,
+    "rate_limit": "Not investigated in detail; a free API key is required and issued after creating a fredaccount.stlouisfed.org account (an actual account signup, not just an email-only key like BLS or Census).",
+    "requires_key": true
+  },
+  "correlation": {
+    "computed": false,
+    "reason_not_computed": "app/research/evaluate_series.py does not exist yet, and fred.stlouisfed.org was unreachable from this session's network, so nothing could be fetched or computed this pass.",
+    "results": null
+  },
+  "existing_overlap": "app/scoring/investment.py's Assumptions dataclass hardcodes interest_rate: float = 0.065 (line 21) as a static default used in every monthly_payment/loan_balance/projection calculation. This is the one clear 'investor cares about this' gap named in the research-sources skill description that has zero live data behind it today -- it's a constant, not a fetched value.",
+  "implementation_note": "This is a single national time series, not a per-neighborhood metric -- it does not fit kind='neighborhood' (which writes percentiled NeighborhoodMetric rows per NTA). It would need either a new Source kind that stores one time series (e.g. into AppSetting or a small new table), or simply becoming the market_estimate() source for a future valuation FactorDef's interest-rate input, per the backend CLAUDE.md's valuation invariants (P10/P90 range + source + as-of date). Needs an architecture decision, not just a VARS dict addition like the ACS candidate.",
+  "recommendation": "hold_pending_verification",
+  "recommendation_summary": "Highest potential value of all four candidates -- it would replace a literal hardcoded constant with a real, continuously updated input -- but the licensing question is real, not a formality: FRED's surfaced terms language is explicitly non-commercial/personal/educational, and that needs a human to read the primary terms page (unreachable from this sandbox) before anyone wires it into the app. Do not implement until that's confirmed; if FRED's terms turn out to be a blocker, Freddie Mac's own PMMS archive is the fallback to check next, not a substitute confirmed as clear.",
+  "evaluated_at": "2026-12-07"
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "fhfa-tract-hpi",
+  "name": "FHFA House Price Index at the Census tract level (HPI@BDL, tract file)",
+  "url": "https://www.fhfa.gov/hpi/download/annually/hpi_at_bdl_tract.csv",
+  "measures": "Repeat-sales house price index at Census tract granularity, published annually by FHFA (also the series documented in FHFA Working Paper 21-01, a balanced 1989-2021 tract panel).",
+  "coverage": "national",
+  "granularity": "tract",
+  "update_frequency": "annual",
+  "history": {
+    "earliest": "1989",
+    "latest": "unverified this run -- see note",
+    "note": "Could not confirm by direct fetch (www.fhfa.gov is not reachable from this session's network policy) whether hpi_at_bdl_tract.csv is a continuously updated product past 2021 or a frozen copy of the WP21-01 research panel. FHFA's own FAQ describes tract-level HPI as 'experimental/developmental,' not a flagship product -- verify current vintage before building on it."
+  },
+  "license": {
+    "status": "unverified",
+    "detail": "FHFA is a US federal agency; its published HPI datasets are generally treated as public-domain government work with no login wall (same class of source as DOF, Census, NYPD data already used here), but this session could not reach fhfa.gov to confirm current terms text. Low risk, but flag as unverified rather than assumed.",
+    "login_required_for_key": false
+  },
+  "cost": {
+    "free": true,
+    "rate_limit": "n/a (static annual CSV download, no API key)",
+    "requires_key": false
+  },
+  "correlation": {
+    "computed": false,
+    "reason_not_computed": "app/research/evaluate_series.py does not exist yet, and the FHFA host was unreachable from this session's network, so no lead/lag computation was possible this pass.",
+    "results": null
+  },
+  "existing_overlap": "The research-sources skill itself names 'FHFA tract HPI growth' as one of the two benchmark series evaluate_series.py is supposed to score candidates against -- but nothing in app/sources/ currently ingests FHFA data. scoring/neighborhood.py already has condo_repeat_sales_cagr (DOF repeat sales) and zhvi_cagr_5y/10y (Zillow), both of which are inputs the Growth Score is scored against, not an independent backtest target. FHFA HPI, sourced separately from both, is exactly the kind of out-of-sample ground truth app/scoring/backtest.py needs to test whether the Growth Score predicts future appreciation without the test being circular.",
+  "implementation_note": "Tract-to-NTA aggregation can reuse the crosswalk logic already in app/sources/census_acs.py (tract2010_to_nta helper), since WP21-01's tract panel uses 2010 tract definitions. Fits kind='neighborhood'. Primary use case is as a backtest/evaluation target rather than a new Growth Score input -- adding it as a scoring pillar input alongside condo_repeat_sales_cagr and zhvi_cagr_5y/10y would be redundant.",
+  "recommendation": "recommend_with_caveat",
+  "recommendation_summary": "Highest strategic value of the four candidates -- it's the missing piece needed to make app/scoring/backtest.py's evaluation non-circular, and the skill's own evaluation step already assumes it exists. But its 'experimental' FHFA status and this session's inability to confirm the file's current vintage mean someone should open hpi_at_bdl_tract.csv directly (outside this sandbox) and check it covers years after 2021 before committing to implement.",
+  "evaluated_at": "2026-12-07"
+}
