@@ -1,0 +1,23 @@
+{
+  "slug": "hud-fair-market-rents",
+  "name": "HUD Fair Market Rents (FMR) / Small Area FMRs",
+  "url": "https://www.huduser.gov/portal/datasets/fmr.html",
+  "measures": "Annual estimated gross rent by bedroom count, at county and (for many metros) ZIP-code-level 'Small Area FMR' granularity. CORRECTION from this run's first draft: `app/sources/zillow_research.py` already pulls Zillow's ZORI rent index by ZIP and computes `zori_rent`, `zori_cagr_3y`, and `gross_rent_yield` — this project is NOT missing a rent series. HUD FMR's actual value-add is (a) bedroom-count-specific rent, where ZORI is a single blended index per ZIP, which matters for unit-mix-aware yield math, and (b) a second, independently-sourced (federal/administrative, not a private index) rent benchmark to sanity-check ZORI against — not a first rent signal.",
+  "coverage": "National — every US county/metro area, all 50 states.",
+  "granularity": "county/metro, with Small Area FMR giving ZIP-code-level detail in many large metro areas including NYC",
+  "update_frequency": "annual (new fiscal-year FMRs published each year, sometimes revised mid-cycle — FY2026 had an August 2025 notice and an April 2026 revision)",
+  "history": "Each year's FMRs are published as that fiscal year's file; HUD's site hosts prior years back well over a decade, enough for a longer-run rent-growth series if someone stitches the annual files together.",
+  "cost": "Free. Documentation/spreadsheet downloads need no login. HUD also advertises an API ('Fair Market Rents and Income Limits data are now available via an API') but this run didn't pin down the exact base URL or whether it needs a free API token — that's a short follow-up for whoever implements this, not a blocker.",
+  "license": {
+    "login_required": false,
+    "commercial_use_ok": true,
+    "notes": "US federal agency (HUD) data, public domain, explicitly published for public use including by real-estate and policy analysts. No commercial-use restriction found."
+  },
+  "evaluated": {
+    "ran_evaluate_series": false,
+    "reason": "backend/app/research/evaluate_series.py does not exist yet; also FMR is annual, so a lead/lag correlation against FHFA HPI quarterly or Zillow ZORI monthly would need resampling logic that doesn't exist either.",
+    "correlation": null
+  },
+  "recommendation": "conditional",
+  "notes": "Downgraded from this run's first draft after confirming `zillow_research.py` already covers rent via ZORI (ZIP-level, monthly, with yield already computed) — this is NOT a 'fills a total gap' candidate. It's a smaller, real incremental value-add (bedroom-count detail; an independent federal benchmark alongside a private index) rather than a new capability, so it's marked conditional pending someone deciding whether that incremental value is worth a second rent-data adapter and its annual-vs-monthly cadence mismatch with ZORI. Small Area FMR's ZIP-level detail is a good match for NYC-neighborhood granularity without needing a crosswalk as coarse as FHFA's MSA data. Before implementing: confirm the API details (base URL, whether an api_key is required) and decide whether to pull Small Area FMR (ZIP) or standard county FMR."
+}

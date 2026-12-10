@@ -1,0 +1,23 @@
+{
+  "slug": "fred-mortgage30us",
+  "name": "FRED MORTGAGE30US (Freddie Mac 30-Year Fixed Rate Mortgage Average, via Federal Reserve Bank of St. Louis)",
+  "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+  "measures": "National weekly 30-year fixed mortgage rate. CORRECTION from this run's first draft: `app/scoring/investment.py`'s `Assumptions` already has `interest_rate: float = 0.065` as a user-overridable default — this is not a totally missing input, it's a static default the caller can already override manually. The candidate's actual value would be (a) auto-refreshing that default from a live, current rate instead of a stale hardcoded 6.5%, and (b) providing historical weekly rates for any future scenario/backtest work that wants to replay financing conditions at a past date, which a static default can't do at all.",
+  "coverage": "National only (single series, not geographic) — not a neighborhood-level metric, it's a financing-math input.",
+  "granularity": "national",
+  "update_frequency": "weekly (methodology changed Nov 2022 to Freddie Mac's own lender-application-based survey; pre/post-2022 values aren't directly comparable)",
+  "history": "Back to April 1971 — long enough for any historical scenario analysis.",
+  "cost": "Free via the FRED API (api.stlouisfed.org) with a free registration API key; no rate limit issue expected for a single weekly series pulled on a cron schedule.",
+  "license": {
+    "login_required": false,
+    "commercial_use_ok": "unclear",
+    "notes": "This is the one caution flag from this run. FRED's own API Terms of Use and FAQ state that redistributing a *copyrighted* series for commercial use requires permission from the copyright holder, and the MORTGAGE30US series page attributes the underlying data to Freddie Mac with a 'Reprinted with permission' / copyright notice on at least some historical snapshots found this run. This project pulling the series server-side to drive internal valuation math (not republishing a Freddie Mac chart or feed to the public) is a much weaker case for infringement than redistributing it as a product feature, but this run could not confirm Freddie Mac's PMMS terms directly or find explicit language clearing server-side internal use. Needs a direct read of https://fred.stlouisfed.org/docs/api/terms_of_use.html and Freddie Mac's PMMS data-use terms before implementing, not a search-engine summary."
+  },
+  "evaluated": {
+    "ran_evaluate_series": false,
+    "reason": "backend/app/research/evaluate_series.py does not exist yet, and this series isn't a geographic appreciation/rent series anyway (it's a financing input, not a Growth Score candidate) — the usual HPI/ZORI correlation check doesn't apply to it.",
+    "correlation": null
+  },
+  "recommendation": "conditional",
+  "notes": "Clearly useful (the valuation engine needs a live mortgage rate from somewhere), but this is the only one of the five candidates this run flags before a go-ahead: get an explicit answer on whether internal/server-side use of MORTGAGE30US via the FRED API is covered by its terms, or whether there's a cleaner public-domain alternative (e.g. a Treasury- or FHFA-published rate series) before writing the adapter. Don't implement this one on the strength of this memo alone."
+}
