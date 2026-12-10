@@ -1,0 +1,23 @@
+{
+  "slug": "bls-laus-county-unemployment",
+  "name": "BLS Local Area Unemployment Statistics (LAUS)",
+  "url": "https://www.bls.gov/lau/data-overview.htm",
+  "measures": "County/metro-level unemployment rate and labor-force size, monthly. A standard macro growth/demand signal for a neighborhood or metro's housing market trajectory (tightening local labor markets are a classic leading indicator for both rent growth and price appreciation) — nothing in the current source list touches employment at all.",
+  "coverage": "National — all US counties, states, and most metro areas and cities.",
+  "granularity": "county / metro (CBSA) / city, with state and national aggregates",
+  "update_frequency": "monthly, plus annual-average revisions",
+  "history": "County annual tables published back to 1999 on bls.gov; monthly series available for a shorter rolling window plus the flat time-series files for longer history.",
+  "cost": "Free. Official BLS Public Data API (api.bls.gov) exists and supports a free registration key (higher daily query limits with a key, some access without one) — this run confirmed the API's existence and the flat-file fallback (download.bls.gov/pub/time.series/la/) but did not pin down the exact registration/rate-limit numbers; that's a quick confirm during implementation, not a blocker.",
+  "license": {
+    "login_required": false,
+    "commercial_use_ok": true,
+    "notes": "US federal statistical agency (BLS) data, public domain, no commercial-use restriction found. The optional API key is free registration, not a paywall."
+  },
+  "evaluated": {
+    "ran_evaluate_series": false,
+    "reason": "backend/app/research/evaluate_series.py does not exist yet.",
+    "correlation": null
+  },
+  "recommendation": "recommend",
+  "notes": "Good complement to census_acs.py (which presumably covers slower-moving demographic/income data) — LAUS adds a monthly-cadence, forward-looking demand signal. Like FHFA/BPS, its real differentiation value is for the generalize-to-any-metro goal rather than intra-NYC neighborhood scoring, since NYC's five boroughs mostly share one metro-level unemployment rate. Implementation would follow the census_acs.py adapter pattern (official stats API with a free key) more closely than rentcast.py's budget-capped pattern — no tight rate limit expected, but confirm api.bls.gov's actual daily-query cap before relying on frequent refreshes across many counties."
+}

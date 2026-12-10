@@ -1,0 +1,23 @@
+{
+  "slug": "fhfa-hpi-msa",
+  "name": "FHFA House Price Index (MSA, purchase-only + all-transactions)",
+  "url": "https://www.fhfa.gov/data/hpi/datasets",
+  "measures": "Quarterly home-price appreciation by metro area — a direct, national, repeat-sales appreciation benchmark. This is the exact series `research-sources`' own evaluation step (app/research/evaluate_series.py, not built yet) names as the backtest target for 'does the Growth Score predict future appreciation'. Having it as a first-class neighborhood_metric (not just an eval-time fetch) would let the Growth Score use recent-quarter MSA appreciation directly as an input, and let any future-area-model migration compare a candidate metro's trajectory against the national distribution.",
+  "coverage": "National — purchase-only index covers the 100 largest MSAs; all-transactions (includes appraisal data, longer history) covers a larger but not universal set of metro areas. As of a March 2026 FHFA release, an expanded quarterly product covers 410 metro areas.",
+  "granularity": "metro/CBSA and state/national are confirmed. This project's own research-sources SKILL.md (step 4) refers to 'FHFA tract HPI growth' as an eval benchmark, implying FHFA also publishes annual tract- and/or ZIP-level indexes beyond the MSA data checked this run — not independently confirmed; the implementer should check the datasets page for the tract/ZIP-level files before assuming MSA is the finest granularity available.",
+  "update_frequency": "quarterly (FHFA also publishes a monthly national/state index; MSA detail is quarterly)",
+  "history": "Purchase-only MSA series back to the 1970s-1990s depending on metro; all-transactions back further for some metros. Long enough for a meaningful backtest.",
+  "cost": "Free. Bulk download only (CSV/JSON/XML/SQL on the FHFA datasets page) — no API key, no rate limit, no login.",
+  "license": {
+    "login_required": false,
+    "commercial_use_ok": true,
+    "notes": "FHFA is a US federal agency; its HPI is a government work and the datasets page offers CSV/JSON/XML/SQL download with no account and no commercial-use carve-out found. One source found during this run described FHFA's API terms as requiring attribution — not independently confirmed on fhfa.gov directly (that page could not be reached this run), so treat as 'free, attribution likely required' rather than fully confirmed. Still the cleanest-looking license of the five candidates evaluated."
+  },
+  "evaluated": {
+    "ran_evaluate_series": false,
+    "reason": "backend/app/research/evaluate_series.py does not exist yet (SKILL.md calls this a Phase 4 tool) — no correlation/lead-lag run was possible this session.",
+    "correlation": null
+  },
+  "recommendation": "recommend",
+  "notes": "Strongest candidate this run: directly on-mission (appreciation signal, national coverage per the project's US-wide goal), good license posture, no key/rate-limit management needed (contrast with rentcast.py's 31/month budget plumbing). Implementation would need a new `app/sources/fhfa_hpi.py` adapter (kind=neighborhood) and a decision on which granularity to pull — if tract/ZIP-level is confirmed available (see granularity note above), that changes the intra-NYC-differentiation caveat substantially, since the other main value case (generalize-to-any-US-metro, letting a new metro's Growth Score use real appreciation data on day one) holds regardless. Exact MSA all-transactions CSV filename on the datasets page wasn't pinned down this run (fhfa.gov could not be reached directly from this session this run — only search-engine summaries of it) — whoever implements this must read the datasets page directly before writing the adapter, not assume any filename named in this memo."
+}

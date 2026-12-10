@@ -1,0 +1,23 @@
+{
+  "slug": "census-building-permits-survey",
+  "name": "Census Bureau Building Permits Survey (BPS)",
+  "url": "https://www.census.gov/construction/bps/",
+  "measures": "New-construction housing-unit permits (counts and valuation, single- and multi-family) by county and permit-issuing place. CORRECTION from this run's first draft: `app/sources/development.py`'s `housing_database` adapter already tracks NYC DCP's filed/approved/**permitted** pipeline by NTA, so NYC itself already has an actual-permits signal, not just the planned-rezonings one. Census BPS's real value-add is making the same kind of permit signal available for any US county nationwide — a new metro added under the generalize-beyond-NYC goal has no DCP-equivalent local permit feed, and BPS is the only free national substitute.",
+  "coverage": "National — every US county and most permit-issuing municipalities.",
+  "granularity": "county and permit-issuing place (sub-county, i.e. roughly municipality-level — coarser than NTA/neighborhood inside a single large city like NYC, same caveat as FHFA MSA data)",
+  "update_frequency": "monthly (preliminary and final estimates), with an annual summary file",
+  "history": "Long-running survey; county-level annual files go back decades, monthly series for recent years. 2022 permit data by county was specifically called out as newly tooled on census.gov, suggesting recent years are the most reliable for the sub-state detail this project would want.",
+  "cost": "Free. Bulk CSV downloads and a query-builder tool at census.gov/construction/bps; HUD also republishes it through SOCDS. No login found.",
+  "license": {
+    "login_required": false,
+    "commercial_use_ok": true,
+    "notes": "US federal statistical data, public domain."
+  },
+  "evaluated": {
+    "ran_evaluate_series": false,
+    "reason": "backend/app/research/evaluate_series.py does not exist yet.",
+    "correlation": null
+  },
+  "recommendation": "conditional",
+  "notes": "Downgraded from an initial 'recommend' after confirming NYC itself already has a real permit-pipeline signal via `housing_database` — this is purely a cross-metro-expansion play, not an NYC-coverage gap. Worth it only in proportion to how soon the project actually needs a second US metro live; low priority if NYC remains the only market for a while. This run didn't confirm a documented machine-readable API (county monthly files appear to be flat-file/query-builder downloads rather than a REST endpoint with stable query parameters) — implementation would likely mean a scheduled bulk-file pull and parse, similar in spirit to dof_sales.py's pattern rather than rentcast.py's API-client pattern."
+}

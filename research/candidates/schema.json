@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Data source research candidate",
+  "type": "object",
+  "required": [
+    "slug", "name", "url", "measures", "coverage", "granularity",
+    "update_frequency", "history", "cost", "license", "evaluated",
+    "recommendation", "notes"
+  ],
+  "properties": {
+    "slug": {"type": "string", "description": "matches the candidates/<slug>.json filename"},
+    "name": {"type": "string"},
+    "url": {"type": "string", "description": "primary docs/dataset page, not a scraped page"},
+    "measures": {"type": "string", "description": "what signal this adds, in investor terms"},
+    "coverage": {"type": "string", "description": "national / regional / NYC-only, with the geographic scope named"},
+    "granularity": {"type": "string", "description": "tract | zcta | county | metro/CBSA | state | national"},
+    "update_frequency": {"type": "string"},
+    "history": {"type": "string", "description": "how far back usable history goes"},
+    "cost": {"type": "string", "description": "confirm actually free, not a trial; note any rate limit or API key requirement"},
+    "license": {
+      "type": "object",
+      "required": ["login_required", "commercial_use_ok", "notes"],
+      "properties": {
+        "login_required": {"type": "boolean"},
+        "commercial_use_ok": {"type": ["boolean", "string"], "description": "true/false, or \"unclear\" with notes explaining why"},
+        "notes": {"type": "string"}
+      }
+    },
+    "evaluated": {
+      "type": "object",
+      "required": ["ran_evaluate_series", "reason"],
+      "properties": {
+        "ran_evaluate_series": {"type": "boolean"},
+        "reason": {"type": "string"},
+        "correlation": {"type": ["object", "null"]}
+      }
+    },
+    "recommendation": {
+      "type": "string",
+      "enum": ["recommend", "conditional", "do_not_recommend"]
+    },
+    "notes": {"type": "string"}
+  }
+}
