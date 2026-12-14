@@ -1,0 +1,23 @@
+{
+  "slug": "fhfa-tract-hpi",
+  "name": "FHFA Developmental House Price Indexes — Census Tract and 5-digit ZIP annual series",
+  "url": "https://www.fhfa.gov/data/hpi/datasets",
+  "measures": "Annual house price appreciation indexes built from repeat sales of conforming-loan-financed homes (Fannie Mae/Freddie Mac purchase transactions), published at census-tract and ZIP5 granularity nationwide. Potential use: an independent, nationwide cross-check on the home-value growth history the project currently gets only from Zillow Research ZHVI (backend/app/sources/zillow_research.py), which `backtest.py` uses as its sole ground truth for whether the Growth Score predicts future appreciation.",
+  "coverage": "national (FHFA explicitly labels these \"developmental\"/\"experimental\" indexes, not the official state/MSA HPI)",
+  "granularity": "census tract (2010 definitions, 11-digit GEOID) and 5-digit ZIP; ~63,779 tract series and ~18,956 ZIP5 series per FHFA's FAQ",
+  "update_frequency": "annual (FHFA states these localized indexes are constructed at annual frequency, unlike the quarterly state/MSA HPI)",
+  "cost": "free, no rate limit found (static CSV/Excel bulk download, not a metered API)",
+  "license": "Likely CC0/public domain — a data.gov catalog entry for \"FHFA House Price Index\" lists CC0 1.0, and FHFA is a US federal agency (government works are generally not copyrightable). A second data.gov entry for a similarly-named dataset lists \"no license provided,\" so this is probably fine but not fully confirmed; www.fhfa.gov was unreachable from this session to check FHFA's own Terms of Use page directly. Note: \"FHFA House Price Index\" and \"FHFA HPI\" are FHFA's registered trademarks — irrelevant to using the data, but don't badge a derived chart as an \"FHFA HPI\" without checking their brand guidance.",
+  "history": "tract-level developmental series: 1989–2021 (an older academic working-paper vintage) and a newer FHFA-hosted version; ZIP5: 1975–2015 in the original release, with a newer version on the current datasets page. Exact current vintage/end-year wasn't confirmed from search results alone — check the download page's file dates before building on this.",
+  "auth": "none — static file download, no key",
+  "evaluation": {
+    "method": "Not run. `app/research/evaluate_series.py` (the Phase 4 correlation/lead-lag tool this project's procedure calls for) doesn't exist yet in this repo, and fhfa.gov/fred.stlouisfed.org were both unreachable from this research session's network, so no data could actually be pulled to test against Zillow ZHVI/ZORI.",
+    "correlation": null,
+    "lead_lag": null,
+    "notes": "Flagging a structural caveat that would likely show up in any such test: FHFA's index is built only from conforming (Fannie/Freddie-eligible) purchase-money mortgage sales. NYC condos often exceed conforming loan limits (jumbo financing is common in Manhattan/Brooklyn), and the index excludes co-ops and cash sales entirely — so coverage of exactly the NYC condo stock this project screens is likely thin, even though the project is also meant to generalize to other US markets where this limitation matters less."
+  },
+  "integration_notes": "Fits the existing `Source` contract reasonably well as a `kind = \"neighborhood\"` source (like census_acs.py: tract GEOID → NTA aggregation using the same tract-relationship-file approach already built for Census ACS), so implementation effort would be moderate, re-using patterns already in the codebase — if the coverage/quality concern above doesn't disqualify it first.",
+  "recommendation": "don't recommend",
+  "recommendation_detail": "Don't recommend implementing this now. It would add a second, lower-frequency (annual vs. monthly), lower-NYC-coverage (conforming-loan-only, excludes co-ops/jumbo condos) version of data the project already has from Zillow ZHVI, which the backtest already treats as ground truth — so its main value would be as a cross-check on an existing signal, not a new one, and the project doesn't currently have the evaluation tooling (`evaluate_series.py`) built to make that cross-check meaningful. Revisit if/when (a) the project expands coverage into markets where Zillow ZIP data is thin and conforming loans dominate, or (b) `evaluate_series.py` exists and an actual correlation run can be done — fhfa.gov was unreachable from this session so no data was pulled either way.",
+  "evaluated_at": "2026-12-14"
+}
