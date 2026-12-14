@@ -1,0 +1,23 @@
+{
+  "slug": "fred-mortgage-rate",
+  "name": "FRED series MORTGAGE30US — Freddie Mac 30-Year Fixed Rate Mortgage Average",
+  "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+  "measures": "National weekly average 30-year fixed mortgage rate (Freddie Mac PMMS, hosted by the St. Louis Fed). Not a neighborhood signal — it would replace the hardcoded `interest_rate: float = 0.065` default in `backend/app/scoring/investment.py` (Assumptions, line ~21), which currently feeds every mortgage payment, cash-flow, cap-rate and IRR calculation in the investment model regardless of when the analysis is run.",
+  "coverage": "national (single series, not geographic)",
+  "granularity": "national; weekly time series (one value per week, no spatial breakdown)",
+  "update_frequency": "weekly (Thursdays)",
+  "cost": "free; FRED API has a request-rate limit (documented as 120 requests/minute per key) which is irrelevant at this usage (one value, refreshed weekly or less)",
+  "license": "Unverified for this use — see notes. FRED's own terms distinguish viewing/downloading (generally allowed) from building an app on FRED API data (additional conditions apply), and state that the FRED API's terms don't override the underlying series owner's (Freddie Mac's) copyright. Could not reach fred.stlouisfed.org from this session to read the full Terms of Use or confirm whether the keyless `fredgraph.csv` CSV endpoint is treated as part of the API or the website for ToS purposes — needs a human read of https://fred.stlouisfed.org/docs/api/terms_of_use.html before implementing.",
+  "history": "back to 1971 (weekly)",
+  "auth": "FRED API requires a free, instant-signup API key (same pattern the project already uses for census_api_key in census_acs.py). The no-key fredgraph.csv CSV download exists but its ToS status is unconfirmed (see license note) — use the keyed API if implemented.",
+  "evaluation": {
+    "method": "Not run. `app/research/evaluate_series.py` doesn't exist yet (Phase 4 tool), and this is a single national scalar, not a per-neighborhood series, so the correlation-vs-FHFA/ZORI test this project uses for neighborhood signals doesn't apply here anyway.",
+    "correlation": null,
+    "lead_lag": null,
+    "notes": "This candidate isn't being proposed as a predictive signal — it's a live replacement for a static assumption that's materially wrong whenever current rates diverge from 6.5% (they've been both well above and well below that over the last 3 years). No correlation test applies."
+  },
+  "integration_notes": "Doesn't fit the existing `Source` plug-in contract cleanly: `kind` is one of \"boundaries\", \"neighborhood\" (per-NTA metrics), \"sales\", \"listings\", \"sold_check\" (backend/app/sources/base.py) — none of these match a single global scalar. Options: (a) add a small new `kind` (e.g. \"macro\") with its own single-row table/settings key, or (b) simplest — skip the Source framework entirely and fetch+cache this one value directly in `investment.py` or `services.py` with a daily/weekly TTL, similar to how `rentcast.py` enforces its own cooldown. Low implementation effort either way; the only real blocker is confirming the license question above before writing any code.",
+  "recommendation": "conditional",
+  "recommendation_detail": "Recommend pursuing this — the project computes mortgage payments, cash flow, cap rate, and multi-year IRR projections (backend/app/scoring/investment.py) off a single hardcoded 6.5% rate with no refresh mechanism, which is a real and currently-silent accuracy gap for an \"investment/valuation\" tool. A live weekly rate is a cheap, high-value fix. The one open item is confirming FRED's Terms of Use allow this specific use (free API key + periodic fetch, not scraping fredgraph.csv) — fred.stlouisfed.org was unreachable from this research session's sandboxed network, so that page needs a direct human read before implementation starts. Recommend approving conditional on that one-page ToS check.",
+  "evaluated_at": "2026-12-14"
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Data source research candidate",
+  "description": "One evaluated candidate from the research-sources procedure. File name: research/candidates/<slug>.json",
+  "type": "object",
+  "required": [
+    "slug", "name", "url", "measures", "granularity", "update_frequency",
+    "cost", "license", "history", "evaluation", "recommendation", "evaluated_at"
+  ],
+  "properties": {
+    "slug": {"type": "string", "description": "Matches the JSON/memo file name, kebab-case."},
+    "name": {"type": "string"},
+    "url": {"type": "string", "description": "Primary docs/download page."},
+    "measures": {"type": "string", "description": "What it measures and why it's relevant to this project."},
+    "coverage": {"type": "string", "description": "Geographic extent, e.g. 'national' or 'NYC only'."},
+    "granularity": {"type": "string", "description": "e.g. tract, ZCTA, ZIP5, county, MSA, state, national."},
+    "update_frequency": {"type": "string"},
+    "cost": {"type": "string", "description": "Confirm actually free (not a trial) and any rate limit."},
+    "license": {"type": "string", "description": "ToS/license status; note if unverified and why."},
+    "history": {"type": "string", "description": "How far back data goes."},
+    "auth": {"type": "string", "description": "e.g. 'none', 'free API key (like CENSUS_API_KEY)'."},
+    "evaluation": {
+      "type": "object",
+      "properties": {
+        "method": {"type": "string"},
+        "correlation": {"type": ["number", "null"]},
+        "lead_lag": {"type": ["string", "null"]},
+        "notes": {"type": "string"}
+      },
+      "description": "Quantitative check against FHFA tract HPI growth / Zillow ZORI via app/research/evaluate_series.py, when that tool exists. Use null + notes when it doesn't."
+    },
+    "integration_notes": {"type": "string", "description": "Fit against the Source plug-in contract (kind, requires, etc.), implementation effort."},
+    "recommendation": {"type": "string", "enum": ["recommend", "conditional", "don't recommend"]},
+    "recommendation_detail": {"type": "string", "description": "One paragraph."},
+    "evaluated_at": {"type": "string", "format": "date"}
+  }
+}
