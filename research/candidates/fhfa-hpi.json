@@ -1,0 +1,23 @@
+{
+  "slug": "fhfa-hpi",
+  "name": "FHFA House Price Index (HPI), Master CSV",
+  "url": "https://www.fhfa.gov/data/hpi/datasets",
+  "measures": "Official repeat-sales/purchase-only house price appreciation index, usable as independent ground truth for backtesting whether this project's Growth Score actually predicts future appreciation.",
+  "coverage": "national",
+  "granularity": "FHFA's datasets page lists national/census-division/state/MSA/county/ZIP/tract coverage across its HPI product line, but county-level files are listed separately from the appended 'Master' CSV, and it wasn't confirmed in this pass whether county/tract rows live inside hpi_master.csv at quarterly cadence or only in a separate, possibly lower-frequency per-geography file. Confirm file layout against HPI_dictionary.xls before building the adapter.",
+  "update_frequency": "Quarterly for the purchase-only national/state/MSA series; cadence for county/tract-level files needs confirming (see granularity note above) -- may be annual for the finer geographies.",
+  "history": "Program data extends back to 1975 at the national/state level; county and MSA series are shorter but still commonly span multiple decades, which is enough to backtest multi-year Growth Score predictions against realized appreciation.",
+  "license": "Public US government statistical data, plain CSV/JSON/XML/SQL file download. No ToS blocking commercial or product use found.",
+  "cost": "Free.",
+  "api_key_required": false,
+  "rate_limit": "None (static file download, re-pull quarterly).",
+  "evaluated_at": "2026-12-17",
+  "quantitative_evaluation": {
+    "tool_available": false,
+    "notes": "app/research/evaluate_series.py does not exist yet in this repo, so no correlation/lead-lag numbers were computed. This is a qualitative evaluation only."
+  },
+  "overlap_with_existing_sources": "Direct overlap with Zillow ZHVI, and that overlap is the point: `backend/app/scoring/backtest.py` currently derives BOTH its predictor (the 'valuation gap' and 'momentum' signals, computed from NTA-level ZHVI history) AND the outcome it checks them against (actual NTA value growth from year B to B+10, also computed from ZHVI) from the same Zillow series (see `run_backtest`, which filters `NeighborhoodMetric.metric.like(\"hist_zhvi_%\")` for everything). That's circular: Zillow-derived logic is being validated against Zillow-derived outcomes. FHFA HPI would be a methodologically independent, government-published repeat-sales index to check against instead -- exactly what the research-sources skill itself names ('FHFA tract HPI growth') as the intended benchmark. A grep across `backend/app` for 'fhfa' returns zero matches outside this skill's own doc text, so it isn't loaded anywhere today.",
+  "implementation_note": "Would be a new `neighborhood`-kind source (or a dedicated backtest-ground-truth table, since its job is to validate the Growth Score rather than feed it) written by a new app/sources/fhfa_hpi.py. Needs a county/MSA -> NTA crosswalk, similar to zillow_research.py's ZIP -> NTA weighting.",
+  "recommendation": "recommend",
+  "recommendation_rationale": "Fills a real, verified gap: the current backtest validates Zillow-derived predictions against Zillow-derived outcomes, which is circular, and the project's own research-sources skill already names FHFA HPI as the independent benchmark it should use instead. Free, no login, national, long history at the broad geographies. Priority: implement before relying on any backtest numbers, since right now there is no independent ground truth to check the Growth Score against. Confirm the county/tract file layout and cadence before writing the adapter."
+}

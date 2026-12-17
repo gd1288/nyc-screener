@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Data source research candidate",
+  "description": "One evaluated candidate from the research-sources skill's search. Written to research/candidates/<slug>.json. Does not imply implementation — see add-data-source for that.",
+  "type": "object",
+  "required": [
+    "slug",
+    "name",
+    "url",
+    "measures",
+    "coverage",
+    "granularity",
+    "update_frequency",
+    "history",
+    "license",
+    "cost",
+    "evaluated_at",
+    "recommendation"
+  ],
+  "properties": {
+    "slug": { "type": "string", "description": "Matches the candidate JSON and memo filenames." },
+    "name": { "type": "string" },
+    "url": { "type": "string", "format": "uri" },
+    "measures": { "type": "string", "description": "What signal this would add, one sentence." },
+    "coverage": {
+      "type": "string",
+      "enum": ["national", "nyc_only", "metro_only"],
+      "description": "Per CLAUDE.md's US-wide goal, national is preferred; nyc_only needs a clearly NYC-specific justification."
+    },
+    "granularity": {
+      "type": "string",
+      "description": "Finest geography the data ships at, e.g. 'tract', 'zcta', 'county', 'msa', 'state', 'national'."
+    },
+    "update_frequency": { "type": "string" },
+    "history": { "type": "string", "description": "How far back usable history goes, and why that is or isn't enough for the backtest." },
+    "license": { "type": "string", "description": "ToS / login-wall / commercial-use summary." },
+    "cost": { "type": "string", "description": "Confirm actually free, not a trial; note any rate limit." },
+    "api_key_required": { "type": "boolean" },
+    "rate_limit": { "type": "string" },
+    "evaluated_at": { "type": "string", "format": "date" },
+    "quantitative_evaluation": {
+      "type": ["object", "null"],
+      "description": "Correlation / lead-lag vs. FHFA HPI growth and Zillow ZORI, from app/research/evaluate_series.py. Null when that tool doesn't exist yet (as of this run) or wasn't run.",
+      "properties": {
+        "tool_available": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "overlap_with_existing_sources": { "type": "string" },
+    "implementation_note": { "type": "string", "description": "Where this would plug in (kind, which file), if it doesn't fit the standard neighborhood-metric adapter shape." },
+    "recommendation": {
+      "type": "string",
+      "enum": ["recommend", "conditional", "do_not_recommend"]
+    },
+    "recommendation_rationale": { "type": "string" }
+  }
+}

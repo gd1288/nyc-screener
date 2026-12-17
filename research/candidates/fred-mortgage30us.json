@@ -1,0 +1,23 @@
+{
+  "slug": "fred-mortgage30us",
+  "name": "FRED series MORTGAGE30US (Freddie Mac 30-Year Fixed Rate Mortgage Average)",
+  "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+  "measures": "Current national average 30-year fixed mortgage rate, to replace the hardcoded `interest_rate: float = 0.065` default in backend/app/scoring/investment.py:21 with a live figure.",
+  "coverage": "national",
+  "granularity": "national (single series; FRED has no county/metro breakdown for this series -- it is a national weekly average).",
+  "update_frequency": "Weekly, not seasonally adjusted.",
+  "history": "Back to 1971, far more than enough.",
+  "license": "Federal Reserve Bank of St. Louis FRED API terms of use; data itself is public domain (sourced from Freddie Mac, redistributed by FRED with a suggested citation). Scraping the FRED website is prohibited, but documented API access is explicitly allowed and is the required route for a scheduled/automated adapter.",
+  "cost": "Free either way. The documented, ToS-sanctioned route (api.stlouisfed.org/fred/series/observations) needs a free registered API key (fredaccount.stlouisfed.org) -- the same pattern this project already uses for `rentcast_api_key` in Settings/.env, so it's not a new kind of friction. A keyless CSV endpoint also exists (fredgraph.csv?id=MORTGAGE30US, the same link behind each series page's 'Download Data' button) per an unverified third-party source; its standing under the ToS for a recurring scheduled pull (vs. an occasional manual download) wasn't confirmed, so it isn't a reliable substitute for the registered-key API in production.",
+  "api_key_required": true,
+  "rate_limit": "Standard API rate limiting; FRED says to contact them if a use case needs more.",
+  "evaluated_at": "2026-12-17",
+  "quantitative_evaluation": {
+    "tool_available": false,
+    "notes": "Not a neighborhood growth signal, so FHFA HPI / ZORI correlation doesn't apply here -- this is an assumption input to the investment model, not a scoring metric."
+  },
+  "overlap_with_existing_sources": "None. No mortgage-rate data is currently pulled anywhere in backend/app; `Assumptions.interest_rate` in investment.py is a fixed 6.5% default that every return projection uses regardless of actual conditions.",
+  "implementation_note": "Does not fit the standard `neighborhood`-kind adapter (it's not a per-NTA metric). Would need either (a) a small new source kind that updates a single config/settings value, or (b) a scheduled job that refreshes `Assumptions.interest_rate`'s default directly. Flagging this as a model-input gap for a human to decide the right integration point, not proposing the plumbing here.",
+  "recommendation": "recommend",
+  "recommendation_rationale": "Directly fixes a concrete, already-identified gap: every IRR/cash-flow projection in the app currently assumes a static 6.5% rate no matter when it's run. The free registered-key API follows the same credential pattern this project already has for RentCast, so the login step is a known cost, not a new category of friction. Lower geographic value than the other candidates since it's national-only, but high value as a correctness fix to the investment math."
+}
