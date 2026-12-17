@@ -1,0 +1,23 @@
+{
+  "slug": "epa-national-walkability-index",
+  "name": "EPA National Walkability Index (Smart Location Database)",
+  "url": "https://www.epa.gov/smartgrowth/national-walkability-index-user-guide-and-methodology",
+  "measures": "A composite walkability score per census block group (built from intersection density, transit proximity, land-use mix, and employment/housing mix) -- a livability signal distinct from the project's existing transit/crime/development pillars.",
+  "coverage": "national",
+  "granularity": "census block group (finer than tract; covers every block group in the 50 states + DC).",
+  "update_frequency": "Infrequent, versioned releases rather than a regular cadence -- current published version is from 2021 (Smart Location Database v3).",
+  "history": "None -- this is a cross-sectional snapshot, not a time series. It cannot be backtested against FHFA HPI growth or ZORI in the way a trend indicator can, since there's only ever one value per block group per release.",
+  "license": "Public EPA dataset, static CSV/ZIP download.",
+  "cost": "Free.",
+  "api_key_required": false,
+  "rate_limit": "None (static file).",
+  "evaluated_at": "2026-12-17",
+  "quantitative_evaluation": {
+    "tool_available": false,
+    "notes": "Not applicable in the usual sense -- it's a static characteristic, not a growth series, so lead/lag correlation against HPI growth doesn't test what this data is for. A fairer test (not run here) would be a cross-sectional correlation against current price levels or rents, not appreciation."
+  },
+  "overlap_with_existing_sources": "None directly, though it's adjacent to subway_access (transit.py) and the general livability pillar (nypd_felonies, liquor_licenses, future_floodplain in livability.py).",
+  "implementation_note": "Would fit the `neighborhood`-kind adapter pattern already used for static/slow-moving characteristics, similar in spirit to subway_access. Needs a block-group -> NTA aggregation.",
+  "recommendation": "conditional",
+  "recommendation_rationale": "Legitimate, free, national, fine-grained livability signal, but it's a point-in-time characteristic rather than a growth predictor, so it belongs in the livability/amenity pillar, not the backtestable growth-score inputs this run's search was primarily aimed at. Worth a second look when livability-pillar coverage is being expanded specifically, rather than as a growth-score candidate."
+}

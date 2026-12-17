@@ -1,0 +1,23 @@
+{
+  "slug": "hud-fair-market-rents",
+  "name": "HUD Fair Market Rents (FMR) / Small Area FMRs (SAFMR)",
+  "url": "https://www.huduser.gov/portal/datasets/fmr.html",
+  "measures": "HUD's administratively-set market rent estimate by bedroom count, at county level (FMR) or ZIP level within metro areas (SAFMR) -- a second, government-sourced rent signal to cross-check or fill gaps in Zillow ZORI coverage.",
+  "coverage": "national",
+  "granularity": "county (FMR) or ZIP code within metro areas only (SAFMR); no tract-level product.",
+  "update_frequency": "Annual (federal fiscal year).",
+  "history": "Each year's FMR table is a point-in-time snapshot; building a time series means archiving one HUD fiscal-year file per year going forward, or pulling HUD's published historical FMR archives (available back many years, but as a yearly stitch rather than a continuous series).",
+  "license": "Public HUD dataset.",
+  "cost": "Free for the data itself. The documented HUD USER API route requires a free bearer token (registration at huduser.gov/hudapi/register) -- a login wall. The static SAFMR spreadsheet download may not require login, but that wasn't independently confirmed in this pass.",
+  "api_key_required": true,
+  "rate_limit": "Not established in this pass.",
+  "evaluated_at": "2026-12-17",
+  "quantitative_evaluation": {
+    "tool_available": false,
+    "notes": "Not run -- app/research/evaluate_series.py doesn't exist yet."
+  },
+  "overlap_with_existing_sources": "Significant overlap with the already-integrated Zillow ZORI rent series (zillow_research.py). HUD FMR's main added value is in areas with thin or no Zillow ZIP coverage (rural/small metro), which matters for the project's stated US-wide generalization goal but isn't currently differentiating for NYC itself.",
+  "implementation_note": "Standard `neighborhood`-kind adapter if pursued, but lower priority than FHFA HPI/BLS given the overlap and the annual-only cadence.",
+  "recommendation": "conditional",
+  "recommendation_rationale": "Not worth building for NYC today given ZORI already covers it, but worth revisiting specifically when this project expands beyond NYC into rural/small-metro areas where Zillow's ZHVI/ZORI coverage thins out -- confirm the login requirement on the static SAFMR file before that work starts."
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "bls-laus-county-unemployment",
+  "name": "BLS Local Area Unemployment Statistics (LAUS), county unemployment rate",
+  "url": "https://www.bls.gov/lau/",
+  "measures": "County-level unemployment rate and labor force, a standard economic leading indicator for neighborhood/metro growth (tightening local labor markets tend to precede rent and price appreciation).",
+  "coverage": "national",
+  "granularity": "county (also available for many metro areas and cities; no finer than county).",
+  "update_frequency": "Monthly, with annual-average revisions; published with roughly a 2-month lag.",
+  "history": "LAUS series commonly go back decades (varies by area), comfortably enough for backtesting.",
+  "license": "Public US government statistical data via the BLS Public Data API. No commercial-use restriction found.",
+  "cost": "Free either way, but national coverage needs the registered key. Unregistered access is capped at 25 queries/day with up to 25 series per query (~625 series/day); there are roughly 3,200 US counties, so a full national pull cannot complete on the unregistered tier in a single day and would need to be spread across many days or batched by series. The free registration (email + CAPTCHA, renewed yearly) raises this to 500 queries/day x 50 series/query (~25,000 series/day), which does cover a national refresh.",
+  "api_key_required": true,
+  "rate_limit": "25 queries/day x 25 series/query unregistered; 500 queries/day x 50 series/query registered; 50 requests per 10 seconds either way.",
+  "evaluated_at": "2026-12-17",
+  "quantitative_evaluation": {
+    "tool_available": false,
+    "notes": "app/research/evaluate_series.py doesn't exist yet; no correlation/lead-lag computed. Qualitative evaluation only."
+  },
+  "overlap_with_existing_sources": "None currently -- no employment/labor data is pulled anywhere in backend/app; census_acs.py covers demographic/income levels via ACS but not monthly-frequency labor market movement.",
+  "implementation_note": "Standard `neighborhood`-kind adapter. Needs a county -> NTA crosswalk (NYC counties map 1:1 to boroughs, so this is simpler than the ZIP-weighted approach zillow_research.py uses, but still needs a county FIPS -> NTA/tract join for the non-NYC, US-wide case this project is generalizing toward).",
+  "recommendation": "recommend",
+  "recommendation_rationale": "Solid, free (modulo a required registration for national scale) leading indicator with no current equivalent in the pipeline. The real weakness to flag per backend/CLAUDE.md's scoring invariant ('every metric becomes a percentile within its comparison set'): NYC's 5 counties map 1:1 to its 5 boroughs, so this metric would take only 5 distinct values spread across roughly 190 NTAs -- closer to a borough dummy variable than a genuine within-city differentiator. Its value is real but mostly realized once this project generalizes beyond NYC to metros where county and neighborhood boundaries interact more usefully, or if it's used as a region-level feature rather than an NTA-percentiled one."
+}
