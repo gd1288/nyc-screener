@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Data source research candidate",
+  "description": "Schema for research/candidates/<slug>.json, produced by the research-sources skill. One file per candidate dataset evaluated as a possible new source for the screener.",
+  "type": "object",
+  "required": ["name", "slug", "url", "measures", "coverage", "granularity", "update_frequency", "history", "cost", "license", "recommendation", "evaluated_at"],
+  "properties": {
+    "name": { "type": "string", "description": "Human-readable dataset/series name" },
+    "slug": { "type": "string", "description": "Matches the candidate's filename stem and memo filename" },
+    "url": { "type": "string", "description": "Canonical docs/landing page" },
+    "api_url": { "type": "string", "description": "Programmatic endpoint, if any" },
+    "measures": { "type": "string", "description": "What the series/dataset actually measures" },
+    "coverage": { "type": "string", "enum": ["nyc", "ny_state", "national"] },
+    "granularity": { "type": "string", "description": "e.g. tract, ZCTA, county, CBSA, national, point" },
+    "update_frequency": { "type": "string" },
+    "history": { "type": "string", "description": "How far back usable history goes" },
+    "cost": { "type": "string", "description": "Confirmed free/paid, any rate limit" },
+    "license": { "type": "string", "description": "License/ToS summary: login wall? commercial-use clause?" },
+    "requires_api_key": { "type": "boolean" },
+    "existing_overlap": { "type": "string", "description": "Related sources already in sources.yaml, if any" },
+    "integration_notes": { "type": "string", "description": "How it would join to the NTA/property model, reusing existing crosswalks where possible" },
+    "correlation": { "type": ["object", "null"], "description": "Quantitative evaluation results, if app/research/evaluate_series.py was run (not yet built as of this writing)" },
+    "recommendation": { "type": "string", "enum": ["recommend", "recommend_with_caveats", "do_not_recommend"] },
+    "recommendation_summary": { "type": "string" },
+    "evaluated_at": { "type": "string", "format": "date" }
+  }
+}

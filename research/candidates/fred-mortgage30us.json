@@ -1,0 +1,20 @@
+{
+  "name": "30-Year Fixed Rate Mortgage Average in the United States (MORTGAGE30US)",
+  "slug": "fred-mortgage30us",
+  "url": "https://fred.stlouisfed.org/series/MORTGAGE30US",
+  "api_url": "https://api.stlouisfed.org/fred/series/observations?series_id=MORTGAGE30US",
+  "measures": "Freddie Mac's Primary Mortgage Market Survey (PMMS) average 30-year fixed mortgage rate, percent, not seasonally adjusted.",
+  "coverage": "national",
+  "granularity": "national (single series, no sub-national breakdown)",
+  "update_frequency": "weekly, ending Thursday",
+  "history": "confirmed weekly cadence (ending Thursday) and a 2022-11-17 methodology break (Freddie Mac moved from a lender survey to an application-based methodology) via search this run; the '~1971 start' commonly cited for this series is from general knowledge, not independently confirmed this session — verify the earliest available observation via the API before relying on it",
+  "cost": "free; FRED API requires a free, instant-signup API key (St. Louis Fed), no paid tier, no meaningful rate limit for this use (one weekly scalar)",
+  "license": "NOT confirmed as public domain — downgrade from an earlier draft of this candidate that assumed it was. MORTGAGE30US is Freddie Mac's own PMMS data, republished through FRED; it is not a federal-agency series. Freddie Mac's content-use terms (sf.freddiemac.com/general/content-terms-of-use) state that publishing 'automatically updated data content, such as the Primary Mortgage Market Survey' does not require prior written consent, under their Content Use Policy, with attribution and no alteration of the content — but Freddie Mac's broader terms say commercial redistribution/resale of its data or derived products can require an executed data license agreement, and FRED's own API terms of use (separate from Freddie Mac's) could not be fetched this session (fred.stlouisfed.org is outside this container's network allowlist). Treat as 'republishing the rate with attribution looks fine; redistributing/reselling it as a product feature needs a direct read of FRED's API terms and possibly a Freddie Mac agreement' until verified with network access.",
+  "requires_api_key": true,
+  "existing_overlap": "none as a data feed — backend/app/scoring/investment.py:Assumptions.interest_rate (0.065) is the default mortgage rate used when computing every property's return projections. It is not hidden from the user: frontend/src/app/listing/[id]/page.tsx already exposes it as an editable 'Mortgage rate %' field per listing. So the gap is specifically that the *default* is a stale constant, not that the rate is uneditable or invisible.",
+  "integration_notes": "Lowest-effort candidate evaluated this run: one national scalar, refreshed weekly, no geocoding/crosswalk needed. New source kind would be a simple 'global setting' write (not a NeighborhoodMetric) — closest existing pattern is AppSetting usage in scoring/neighborhood.py's get_weights/set_weights. Would replace the hardcoded Assumptions.interest_rate *default* with the latest FRED value (old 0.065 kept as fallback if the source hasn't run / key is missing) — the existing per-listing override field is untouched either way.",
+  "correlation": null,
+  "recommendation": "recommend_with_caveats",
+  "recommendation_summary": "Cheapest integration of anything evaluated this run and fixes a real staleness problem in the investment model's default financing assumption (the field itself is already user-editable, so this is a better default, not a new capability). Caveat, raised to 'with caveats' after a license re-check: MORTGAGE30US is Freddie Mac data republished via FRED, not a public-domain federal series — republishing the headline rate with attribution looks permitted under Freddie Mac's own content-use terms, but FRED's API terms of use couldn't be fetched this session to confirm redistribution-in-a-product is fully clear. Re-verify both before implementing. Still the strongest candidate this run on effort-to-value.",
+  "evaluated_at": "2026-12-21"
+}
