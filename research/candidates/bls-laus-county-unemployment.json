@@ -1,0 +1,20 @@
+{
+  "name": "BLS Local Area Unemployment Statistics (LAUS), county series",
+  "slug": "bls-laus-county-unemployment",
+  "url": "https://www.bls.gov/lau/",
+  "api_url": "https://api.bls.gov/publicAPI/v2/timeseries/data/",
+  "measures": "Monthly labor force, employment, and unemployment rate estimates by county (and state/metro).",
+  "coverage": "national",
+  "granularity": "county (over 7,500 areas) — no tract/NTA-level breakdown published",
+  "update_frequency": "monthly",
+  "history": "county series commonly available back to 1990 — from general knowledge, not independently confirmed this session",
+  "cost": "unverified this session — www.bls.gov is outside this container's network allowlist, so the registration requirement and exact rate limits (a web search suggested a no-registration tier around 25 queries/day and a registered tier around 500/day, but could not confirm this against BLS's own developer page) were NOT confirmed directly. Treat as 'likely free, likely low-effort for ~5 NYC counties' pending a direct check of bls.gov/developers.",
+  "license": "BLS data is a US government work (public domain) per general knowledge; not independently re-confirmed this session (bls.gov unreachable)",
+  "requires_api_key": false,
+  "existing_overlap": "backend/app/sources/census_acs.py already pulls income, education, age and tenure trends at tract->NTA granularity for the demographics pillar; LAUS would add an unemployment-rate series but only at the county level",
+  "integration_notes": "NYC's 5 boroughs are 5 counties, so a county-level unemployment rate would be identical across every NTA within a borough — it cannot differentiate the ~190 NYC neighborhoods the scoring model ranks today, only the 5 boroughs. It would carry more signal once the area model expands to smaller/suburban metros where county != whole-city, but as a NYC-neighborhood input right now it adds one borough-wide number repeated across dozens of rows.",
+  "correlation": null,
+  "recommendation": "do_not_recommend",
+  "recommendation_summary": "Free, official, easy API, but the granularity mismatch (county vs. NTA) means it would score functionally as a 5-valued categorical (one per borough) stapled onto a ~190-row neighborhood table that's supposed to be percentile-ranked for differentiation — weak signal for the stated use case today. Revisit once the area-model migration (backend/CLAUDE.md) covers metros where county-level resolution is actually meaningful relative to the area's own neighborhood size.",
+  "evaluated_at": "2026-12-21"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "FEMA National Risk Index (NRI)",
+  "slug": "fema-national-risk-index",
+  "url": "https://hazards.fema.gov/nri/data-resources",
+  "api_url": null,
+  "measures": "Composite and per-hazard risk scores/ratings (Expected Annual Loss, Social Vulnerability, Community Resilience) across 18 natural hazard types (riverine/coastal flooding, hurricane, wildfire, winter weather, heat wave, tornado, earthquake, etc.), by county and census tract.",
+  "coverage": "national",
+  "granularity": "census tract and county (bulk CSV/shapefile/geodatabase download, no finer breakdown)",
+  "update_frequency": "irregular / versioned releases (initial 2020-2021, most recent major release found this run dated January 2025); not on a fixed annual/quarterly cadence like Census ACS — treat as a slow-moving reference layer, re-pull manually on new releases rather than scheduling tight cron refreshes",
+  "history": "point-in-time index per release, not a time series — no multi-year trend to backtest against; use as a cross-sectional risk layer, not a momentum signal",
+  "cost": "free bulk download, no API, no key, no login wall found",
+  "license": "data.gov lists the license as usa.gov/government-works (US government public-domain designation); FEMA's own disclaimer asks for attribution (\"Please attribute your use ... to the Federal Emergency Management Agency\") and states no warranty of fitness for any particular purpose — no clause blocking commercial/product use was found, but FEMA's own FAQ page (which directly answers \"can this be used commercially\") could not be fetched from this session (hazards.fema.gov is outside the container's allowed network hosts) and should be re-checked with network access before shipping this as an adapter",
+  "requires_api_key": false,
+  "existing_overlap": "partial — backend/app/sources/livability.py's FutureFloodplain source already covers 2050s flood exposure specifically, feeding the flood_risk_penalty pillar in scoring/neighborhood.py. NRI would broaden that from one hazard (flood) to the full multi-hazard picture (wildfire, heat, hurricane, winter storm, etc.), which matters much more once the project expands past NYC (CLAUDE.md's stated goal of \"generalizing to any US neighborhood\") — NYC has essentially no wildfire/hurricane/earthquake exposure to speak of, so this candidate's value is mostly latent until non-NYC metros are onboarded",
+  "integration_notes": "NRI ships keyed by census tract GEOID, not NTA — but backend/app/sources/census_acs.py already solves exactly this problem via the Socrata hm78-6dwm tract-to-NTA crosswalk (and a tract-relationship file for vintage changes), so the geocoding work would be a reuse, not new plumbing. For non-NYC areas (once the area-model migration lands per backend/CLAUDE.md), tract-to-CBSA rollup would need its own crosswalk, same as any other tract-level source.",
+  "correlation": null,
+  "recommendation": "recommend_with_caveats",
+  "recommendation_summary": "Real gap (today's flood-only climate penalty is NYC-specific and won't generalize), free, tract-level, and the tract->NTA join is a known pattern to reuse. Caveats: (1) commercial-use terms couldn't be confirmed directly from FEMA's FAQ in this session because hazards.fema.gov wasn't reachable on this container's network allowlist — re-verify before implementing; (2) it's a point-in-time index, not a refreshed time series, so it doesn't fit the cron/backtest machinery as cleanly as the other sources; (3) for NYC specifically its marginal value over the existing flood source is low — it earns its keep mainly once the screener covers other metros. Worth a human look, but shouldn't jump the queue ahead of NYC-impact work.",
+  "evaluated_at": "2026-12-21"
+}
